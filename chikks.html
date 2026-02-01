@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine 💖</title>
+<style>
+body{
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;background:#ffd6e8;font-family:Arial;
+}
+.box{text-align:center;}
+button{
+  padding:12px 25px;border:none;border-radius:20px;
+  font-size:16px;cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{position:absolute;background:#ddd;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>💖 Ankita 💖</h1>
+  <h2>Will you be my Valentine? 🥹</h2>
+  <button id="yes" onclick="alert('Yayyy ❤️')">Yes 💕</button>
+  <button id="no">No 😅</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+noBtn.onmouseover=()=>{
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+}
+</script>
+</body>
+</html>
