@@ -1,36 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Valentine 💖</title>
-<style>
-body{
-  display:flex;justify-content:center;align-items:center;
-  height:100vh;background:#ffd6e8;font-family:Arial;
-}
-.box{text-align:center;}
-button{
-  padding:12px 25px;border:none;border-radius:20px;
-  font-size:16px;cursor:pointer;
-}
-#yes{background:#ff4d6d;color:white;}
-#no{position:absolute;background:#ddd;}
-</style>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,180,200,.45), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,200,220,.55), transparent 40%),
+        linear-gradient(135deg,#f8cdda,#fbd3e9);
+      overflow: hidden;
+    }
+
+    .wrapper {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      width: 420px;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(14px);
+      padding: 35px 30px;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      z-index: 5;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 15px 0 30px;
+      font-weight: 500;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 15px 0;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: linear-gradient(45deg,#ff5f8f,#ff85a2);
+      color: white;
+    }
+
+    #no {
+      background: #ffffff;
+      color: #333;
+      border: 2px solid #ff85a2;
+      transition: all 0.3s ease;
+    }
+
+    #no:hover {
+      background: #ffe6ee;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-  <h1>💖 Ankita 💖</h1>
-  <h2>Will you be my Valentine? 🥹</h2>
-  <button id="yes" onclick="alert('Yayyy ❤️')">Yes 💕</button>
-  <button id="no">No 😅</button>
+
+<div class="wrapper">
+  <div class="box" id="card">
+    <h1>💖 Ankita 💖</h1>
+    <h2>Will you be my Valentine? 🥹</h2>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes 💕</button>
+      <button id="no" onclick="moveNo()">No 😅</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const noBtn=document.getElementById("no");
-noBtn.onmouseover=()=>{
-  noBtn.style.left=Math.random()*80+"%";
-  noBtn.style.top=Math.random()*80+"%";
-}
+  function sayYes() {
+    document.getElementById("card").innerHTML = `
+      <h1>💖 Yaaay 💖</h1>
+      <h2>Every moment with you feels like a dream ✨</h2>
+    `;
+    startConfetti();
+  }
+
+  function startConfetti() {
+    for (let i = 0; i < 160; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = `hsl(${Math.random() * 360},100%,70%)`;
+      c.style.animationDuration = 2 + Math.random() * 2 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  function moveNo() {
+    const noBtn = document.getElementById("no");
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
 </script>
+
 </body>
 </html>
-
